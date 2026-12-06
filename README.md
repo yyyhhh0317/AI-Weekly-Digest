@@ -8,6 +8,7 @@
 ai-weekly-digest/
 ├── ai-weekly-digest-YYYY-MM-DD.md   # 单期周报，文件名日期为当周结束日（周日）
 ├── README.md
+├── README.md
 └── .gitignore
 ```
 
@@ -40,7 +41,7 @@ ai-weekly-digest/
 ## 使用
 
 直接阅读 Markdown 即可，无需构建。所有链接为原始出处，失效时可用标题关键词检索。
-
+index.html中，构建了一个网页版的周报
 ## 约定
 
 - 一次提交对应一期，提交信息格式 `YYYYMMDD submit`。
