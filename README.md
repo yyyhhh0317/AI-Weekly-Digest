@@ -7,7 +7,7 @@
 ```
 ai-weekly-digest/
 ├── ai-weekly-digest-YYYY-MM-DD.md   # 单期周报，文件名日期为当周结束日（周日）
-├── README.md
+├── index.html                       # 网页版周报（GitHub Pages 入口）
 ├── README.md
 └── .gitignore
 ```
@@ -44,6 +44,7 @@ ai-weekly-digest/
 index.html中，构建了一个网页版的周报
 
 在线阅读：<https://yyyhhh0317.github.io/AI-Weekly-Digest/>（由 GitHub Pages 从 `main` 分支根目录直接托管，无需构建；`index.html` 为自包含单文件，样式与交互全部内联，仅外链原始出处）。
+
 ## 约定
 
 - 一次提交对应一期，提交信息格式 `YYYYMMDD submit`。
