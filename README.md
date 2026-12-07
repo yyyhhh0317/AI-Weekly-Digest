@@ -42,6 +42,8 @@ ai-weekly-digest/
 
 直接阅读 Markdown 即可，无需构建。所有链接为原始出处，失效时可用标题关键词检索。
 index.html中，构建了一个网页版的周报
+
+在线阅读：<https://yyyhhh0317.github.io/AI-Weekly-Digest/>（由 GitHub Pages 从 `main` 分支根目录直接托管，无需构建；`index.html` 为自包含单文件，样式与交互全部内联，仅外链原始出处）。
 ## 约定
 
 - 一次提交对应一期，提交信息格式 `YYYYMMDD submit`。
