@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI 动态周报 · 一期 5 条，3 分钟</title>
+<title>AI 动态周报</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121110'/%3E%3Crect x='6' y='7' width='4' height='18' fill='%23F3EFE6'/%3E%3Crect x='13' y='7' width='4' height='18' fill='%23F3EFE6'/%3E%3Crect x='20' y='7' width='6' height='4' fill='%23E86A45'/%3E%3C/svg%3E" />
-<meta name="description" content="AI 动态周报：每周 5 条，只保留会改变决策的事。每条包含发生了什么、为什么值得关注、一手链接。" />
+<meta name="description" content="AI 动态周报：每周 5 条，只保留会改变决策的事。每条包含发生了什么、为什么值得关注、一手链接。按周归档，可查看历史各期。" />
+<meta property="og:title" content="AI 动态周报" />
+<meta property="og:description" content="每周 5 条，只保留会改变决策的事。按周归档，可查看历史各期。" />
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -110,6 +112,10 @@ body::after{
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 .d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
 
+/* 动态渲染内容的入场动画 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .55s var(--ease) both}
+
 /* ============ Nav ============ */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:800;
@@ -196,6 +202,7 @@ h1.hero__title{
   color:#ABA594;
 }
 .hero__mainline b{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent-l);text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.hero__mainline em{font-style:normal;color:#DDD6C6;font-weight:600}
 .hero__stats{
   display:grid;grid-template-columns:repeat(4,1fr);
   margin-top:clamp(34px,4.4vw,52px);
@@ -205,6 +212,24 @@ h1.hero__title{
 .hero__stats div .v{display:block;font-family:var(--font-mono);font-size:clamp(26px,3.4vw,38px);line-height:1;color:#FBF7EE;letter-spacing:-.02em}
 .hero__stats div .v::before{content:attr(data-prefix);font-size:.5em;color:#7C7668;margin-right:4px;vertical-align:.2em;letter-spacing:0}
 .hero__stats div small{display:block;margin-top:9px;font-size:11.5px;letter-spacing:.1em;color:#857F71}
+
+/* 期次切换 */
+.hero__switch{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:clamp(26px,3.4vw,38px);
+}
+.wkbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #302D26;border-radius:999px;
+  padding:7px 14px;font-size:12.5px;color:#B7B0A1;
+  transition:all .3s var(--ease);white-space:nowrap;
+}
+.wkbtn svg{width:11px;height:11px;flex:none}
+.wkbtn:hover{border-color:#4A453A;color:#FBF7EE;background:rgba(255,255,255,.045)}
+.wkbtn[disabled]{opacity:.28;pointer-events:none}
+.wkbtn--all{border-style:dashed;color:#8E8879}
+.wkbtn--all:hover{color:#FBF7EE}
+.wkcount{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;color:#6E685B;margin-left:4px}
 
 /* hero toc panel */
 .toc{
@@ -237,6 +262,34 @@ h1.hero__title{
 .scroll-hint .arrow{width:1px;height:34px;background:linear-gradient(to bottom,#4A453A,transparent);position:relative;overflow:hidden}
 .scroll-hint .arrow::after{content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;background:var(--accent-l);animation:drop 2.4s var(--ease) infinite}
 @keyframes drop{0%{top:-34px}60%,100%{top:34px}}
+
+/* 数据缺失提示 */
+.datawarn{
+  border:1px solid var(--accent);border-left-width:3px;background:#FBF9F4;
+  padding:16px 18px;font-size:13.5px;color:var(--ink-2);margin-bottom:20px;
+}
+.datawarn[hidden]{display:none}
+
+/* ============ Issue bar（当期信息条） ============ */
+.issuebar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--paper-2);border:1px solid var(--line);border-left:2px solid var(--accent);
+  border-radius:var(--r);padding:13px 18px;margin-bottom:24px;
+}
+.issuebar p{font-size:13.4px;color:var(--ink-3);line-height:1.8}
+.issuebar p b{color:var(--ink);font-weight:700}
+.issuebar .dot{width:3px;height:3px;display:inline-block;border-radius:50%;background:var(--line-2);margin:0 9px;vertical-align:2px}
+.issuebar__act{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--accent);text-transform:uppercase;padding:0;
+  border-bottom:1px solid rgba(193,65,39,.35);
+}
+.ghost svg{width:10px;height:10px;flex:none}
+.ghost:hover{border-bottom-color:var(--accent)}
+.ghost--ink{color:var(--ink-3);border-bottom-color:var(--line-2)}
+.ghost--ink:hover{color:var(--ink);border-bottom-color:var(--ink)}
 
 /* ============ Background ============ */
 .bg-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -395,7 +448,6 @@ h1.hero__title{
 .link svg{width:11px;height:11px;color:var(--ink-4);transition:transform .3s var(--ease),color .3s}
 .link:hover{background:var(--ink);border-color:var(--ink);color:#F7F3EA}
 .link:hover svg{color:var(--accent-l);transform:translate(2px,-2px)}
-.item__link-note{margin-top:16px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.06em}
 .item.is-hidden{display:none}
 
 section[id],.item{scroll-margin-top:88px}
@@ -410,7 +462,51 @@ section[id],.item{scroll-margin-top:88px}
 .also__item h4{font-size:14.5px;font-weight:700;margin-bottom:6px}
 .also__item p{font-size:13.4px;color:var(--ink-3);line-height:1.8;margin-bottom:10px}
 .also__item a{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--accent);border-bottom:1px solid rgba(193,65,39,.35);padding-bottom:2px;text-transform:uppercase}
+.also__item a+a{margin-left:14px}
 .also__item a:hover{border-color:var(--accent)}
+
+/* ============ Archive ============ */
+.arc-sum{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid var(--line-2);
+}
+.arc-sum .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-4);text-transform:uppercase}
+.arc-sum .v{font-size:13.4px;color:var(--ink-3);letter-spacing:.02em}
+.arc-year{display:flex;align-items:center;gap:12px;margin:30px 0 2px;color:var(--ink-4)}
+.arc-year .y{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em}
+.arc-year .l{flex:1;height:1px;background:var(--line)}
+.arc-year .c{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-4)}
+.arc{list-style:none;margin:0;padding:0}
+.arc__btn{
+  width:100%;text-align:left;display:grid;
+  grid-template-columns:60px 94px 122px minmax(0,1fr) 56px 46px;
+  gap:clamp(10px,1.8vw,20px);align-items:center;
+  padding:20px 10px 20px 14px;border-bottom:1px solid var(--line);
+  position:relative;transition:background .35s var(--ease),padding-left .35s var(--ease);
+}
+.arc__btn::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);
+  transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease);
+}
+.arc__btn:hover{background:var(--paper-2);padding-left:22px}
+.arc__btn:hover::before,.arc__btn[aria-current="true"]::before{transform:scaleY(1)}
+.arc__no{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;color:var(--ink-3)}
+.arc__wk{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2)}
+.arc__range{font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-4)}
+.arc__main{font-size:14.4px;line-height:1.66;color:var(--ink-2);min-width:0;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.arc__n{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap;justify-self:end}
+.arc__cta{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--accent);justify-self:end;opacity:.55;transition:opacity .3s}
+.arc__btn:hover .arc__cta{opacity:1}
+.arc__btn[aria-current="true"] .arc__cta{opacity:1;color:var(--ink-2)}
+.arc__btn[aria-current="true"] .arc__no{color:var(--accent)}
+.pill{
+  display:inline-block;font-style:normal;font-family:var(--font-mono);
+  font-size:8.6px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(193,65,39,.4);border-radius:2px;
+  padding:1px 5px;margin-left:8px;vertical-align:1.5px;
+}
+.arc-note{margin-top:clamp(24px,3vw,32px);font-size:12.8px;color:var(--ink-4);line-height:1.85;max-width:660px}
 
 /* ============ Method (dark) ============ */
 .dark{background:var(--dark);color:#DAD4C6}
@@ -502,6 +598,7 @@ section[id],.item{scroll-margin-top:88px}
   .res__stats{grid-template-columns:repeat(2,1fr)}
   .res__stat:nth-child(2){border-right:0}
   .res__stat:nth-child(1),.res__stat:nth-child(2){border-bottom:1px solid #22201A}
+  .arc__btn{grid-template-columns:56px 88px 114px minmax(0,1fr) 50px 40px}
 }
 @media (max-width:820px){
   .nav__links{display:none}
@@ -524,6 +621,16 @@ section[id],.item{scroll-margin-top:88px}
   .also__grid{grid-template-columns:1fr}
   .hero__stats{grid-template-columns:repeat(2,1fr);gap:20px 16px}
   .cover{grid-template-columns:1fr}
+  /* archive rows stack */
+  .arc__btn{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
+  .arc__no{grid-column:1;grid-row:1}
+  .arc__cta{grid-column:2;grid-row:1;justify-self:end}
+  .arc__main{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:3}
+  .arc__wk{grid-column:1;grid-row:3}
+  .arc__range{grid-column:2;grid-row:3;justify-self:end}
+  .arc__n{display:none}
+  .issuebar{padding:12px 14px;gap:10px}
+  .issuebar p{font-size:12.8px}
 }
 @media (max-width:560px){
   body{font-size:15px}
@@ -533,6 +640,7 @@ section[id],.item{scroll-margin-top:88px}
   .pipe{grid-template-columns:1fr}
   .controls{gap:12px}
   .toggle{order:2}
+  .wkcount{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -540,7 +648,7 @@ section[id],.item{scroll-margin-top:88px}
   .reveal{opacity:1;transform:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.fade{animation:none!important;opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -549,15 +657,15 @@ section[id],.item{scroll-margin-top:88px}
   <div class="nav__inner">
     <a class="nav__brand" href="#top" aria-label="返回顶部">
       <b>AI 动态周报</b>
-      <span>NO.01 / 2026.W49</span>
+      <span id="navIssue">—</span>
     </a>
     <nav class="nav__links" aria-label="页面导航">
-      <a href="#background">背景</a>
-      <a href="#features">功能</a>
       <a href="#digest">本期</a>
+      <a href="#archive">归档</a>
       <a href="#method">标准</a>
+      <a href="#features">流程</a>
       <a href="#usecases">场景</a>
-      <a href="#results">成果</a>
+      <a href="#background">关于</a>
     </nav>
   </div>
   <div class="nav__prog" id="prog"></div>
@@ -573,23 +681,31 @@ section[id],.item{scroll-margin-top:88px}
         <div class="hero__eyebrow mono">
           <span>AI WEEKLY DIGEST</span>
           <span class="bar"></span>
-          <span class="em">2026.11.30 — 12.06</span>
+          <span class="em" id="heroRange">—</span>
         </div>
 
         <h1 class="hero__title">AI 动态<br />周报</h1>
 
-        <p class="hero__sub">一周 5 条，<em>只留下会改变决策的事</em>。每条告诉你：发生了什么、为什么值得关注、去哪里核对。</p>
+        <p class="hero__sub">一周 <span id="heroCount">5</span> 条，<em>只留下会改变决策的事</em>。每条告诉你：发生了什么、为什么值得关注、去哪里核对。</p>
 
         <div class="hero__mainline">
-          <b>本周主线</b>
-          前沿模型的网络攻防能力被独立机构实测确认；开源权重与云平台同时成为分发战场；语音交互进入亚秒级；欧盟 AI Act 进入可以开罚单的阶段。
+          <b id="heroLabel">本周主线</b>
+          <span id="heroMainline"></span>
         </div>
 
-        <div class="hero__stats">
-          <div><span class="v" data-count="5">5</span><small>条精选</small></div>
-          <div><span class="v" data-count="3" data-prefix="≈">3</span><small>分钟读完</small></div>
-          <div><span class="v" data-count="9">9</span><small>个一手链接</small></div>
-          <div><span class="v" data-count="6">6</span><small>条筛选标准</small></div>
+        <div class="hero__stats" id="heroStats"></div>
+
+        <div class="hero__switch">
+          <button type="button" class="wkbtn" id="wkOlder" aria-label="查看更早一期">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2L3.5 6l4 4"/></svg>
+            更早一期
+          </button>
+          <button type="button" class="wkbtn" id="wkNewer" aria-label="查看更新一期">
+            更新一期
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2l4 4-4 4"/></svg>
+          </button>
+          <a class="wkbtn wkbtn--all" href="#archive">全部期次</a>
+          <span class="wkcount" id="wkCount">—</span>
         </div>
 
         <div class="scroll-hint mono">
@@ -600,136 +716,11 @@ section[id],.item{scroll-margin-top:88px}
 
       <aside class="toc reveal" aria-label="本期速览">
         <div class="toc__head">
-          <span class="mono">本期速览</span>
-          <span class="live mono"><i></i>05 ITEMS</span>
+          <span class="mono" id="tocLabel">本期速览</span>
+          <span class="live mono"><i></i><span id="tocCount">05 ITEMS</span></span>
         </div>
-        <ol>
-          <li><a href="#item-1"><span class="n">01</span><div class="toc__txt"><p>AISI 实测：GPT-6.2 Astra 用 5 小时 18 分攻破最难网络靶场</p><span class="t">能力与风险 · 12-01</span></div></a></li>
-          <li><a href="#item-2"><span class="n">02</span><div class="toc__txt"><p>AWS 一边开源万亿参数 Ergo，一边把 GPT-6.2 Cyber 摆上 Bedrock</p><span class="t">模型与成本 · 12-01</span></div></a></li>
-          <li><a href="#item-3"><span class="n">03</span><div class="toc__txt"><p>MiniMax M4 发布 2.74 万亿参数，但权重没有放</p><span class="t">模型与成本 · 12-03</span></div></a></li>
-          <li><a href="#item-4"><span class="n">04</span><div class="toc__txt"><p>Gemini 4 Live 把首音延迟压到 0.39 秒</p><span class="t">产品形态 · 12-02</span></div></a></li>
-          <li><a href="#item-5"><span class="n">05</span><div class="toc__txt"><p>欧盟 AI Act 两项义务生效，开始能开罚单</p><span class="t">监管 · 12-02</span></div></a></li>
-        </ol>
+        <ol id="tocList"></ol>
       </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BACKGROUND ================= -->
-<section class="section" id="background">
-  <div class="wrap">
-    <div class="eyebrow mono reveal">02 / Background</div>
-    <div class="section__head">
-      <h2 class="reveal d1">信息不缺，<br />判断才稀缺。</h2>
-      <p class="note reveal d2">每天都有新模型、新榜单、新发布会。真正的问题只有一个：这些变化里，哪些会改变你下周的技术决策？</p>
-    </div>
-
-    <div class="bg-grid">
-      <div class="reveal d1">
-        <p class="bg-lead">AI 领域的信息产出，早已超过一个人能读的带宽。而<mark>热度与变化并不成正比</mark>：声量最大的那件事，可能什么也没改变。</p>
-        <div class="bg-copy">
-          <p>大多数周报在做「汇总」——把一周的新闻排在一起，交给读者自己筛。这份周报做的是「判断」：先用一套固定的标准把噪音剔掉，再把剩下的 5 条，用统一的结构讲清楚。</p>
-          <p>所以它很短。短到可以在一次通勤、一杯咖啡的时间里读完，并且读完就能用。</p>
-        </div>
-      </div>
-
-      <ul class="probs reveal d2">
-        <li>
-          <span class="pn">01</span>
-          <div>
-            <h3>噪音与信号同速增长</h3>
-            <p>发布会声量、榜单截图、二次转载同时涌入。热搜上很热闹的事，未必改变了任何东西。</p>
-          </div>
-        </li>
-        <li>
-          <span class="pn">02</span>
-          <div>
-            <h3>一手信息在转述中变形</h3>
-            <p>数字被四舍五入，限定条件被省略，「最强」「颠覆」成了默认措辞，读者无从核对。</p>
-          </div>
-        </li>
-        <li>
-          <span class="pn">03</span>
-          <div>
-            <h3>缺少可比较的口径</h3>
-            <p>厂商自报数据、第三方实测、媒体估算混在一处，没人告诉你哪一条能当依据。</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="statement reveal d2">
-      <span class="k">The only job</span>
-      <p>把一周的信息，压缩成 5 个可以拿来用的判断 —— 这是这份周报唯一要做的事。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FEATURES ================= -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="eyebrow mono reveal">03 / How it's made</div>
-    <div class="section__head">
-      <h2 class="reveal d1">每一期，<br />都是同一套流程。</h2>
-      <p class="note reveal d2">从采集到成稿共五步，顺序固定。固定的流程，才能保证在不同的一周里，给出同样可靠的东西。</p>
-    </div>
-
-    <div class="pipe">
-      <div class="pipe__step reveal">
-        <span class="n">STEP 01</span>
-        <h4>采集</h4>
-        <p>官方博客、监管公告、独立评测机构。</p>
-      </div>
-      <div class="pipe__step reveal d1">
-        <span class="n">STEP 02</span>
-        <h4>核验</h4>
-        <p>转载日期不计，只认原始发布日。</p>
-      </div>
-      <div class="pipe__step reveal d2">
-        <span class="n">STEP 03</span>
-        <h4>标注</h4>
-        <p>自报数据写条件，争议保留分歧。</p>
-      </div>
-      <div class="pipe__step reveal d3">
-        <span class="n">STEP 04</span>
-        <h4>排序</h4>
-        <p>按影响半径排，不按发布会声量。</p>
-      </div>
-      <div class="pipe__step reveal d4">
-        <span class="n">STEP 05</span>
-        <h4>输出</h4>
-        <p>5 条三段式，附链接，3 分钟读完。</p>
-      </div>
-    </div>
-
-    <div class="feat-grid">
-      <article class="feat reveal d1">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 14l3 3-3 3" /><path d="M20 17h-6"/>
-        </svg>
-        <h3>固定的三段式</h3>
-        <p>每条只有三块：<b>发生了什么</b>（事实与数字）、<b>为什么值得关注</b>（对决策的含义）、<b>一手链接</b>（可点开核对）。结构不变，读起来就没有适应成本。</p>
-        <div class="micro">What / Why / Source</div>
-      </article>
-
-      <article class="feat reveal d2">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.9"/>
-          <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.1"/>
-        </svg>
-        <h3>一手源强制</h3>
-        <p>每条至少附一个可打开的原始链接。媒体稿只在核对数字口径时使用，<b>不作为条目成立的理由</b>。</p>
-        <div class="micro">9 / 9 items with primary source</div>
-      </article>
-
-      <article class="feat reveal d3">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
-        </svg>
-        <h3>3 分钟交付</h3>
-        <p>5 条约 200 字，删掉所有过渡句和形容词，只留事实、数字与判断。读完可以直接进周会议程。</p>
-        <div class="micro">5 items ≈ 200 words each</div>
-      </article>
     </div>
   </div>
 </section>
@@ -737,195 +728,55 @@ section[id],.item{scroll-margin-top:88px}
 <!-- ================= DIGEST ================= -->
 <section class="section" id="digest">
   <div class="wrap">
-    <div class="eyebrow mono reveal">04 / This issue</div>
+    <div class="eyebrow mono reveal">02 / This issue</div>
     <div class="section__head">
-      <h2 class="reveal d1">本期 5 条。</h2>
+      <h2 class="reveal d1" id="digestTitle">本期 5 条。</h2>
       <p class="note reveal d2">覆盖四类配额：能力与风险、模型与成本、产品形态、监管。避免五条全是「又发了一个模型」。</p>
     </div>
 
+    <div id="issueBar"></div>
+
     <div class="controls reveal">
-      <div class="chips" role="group" aria-label="按类别筛选">
-        <button class="chip" data-filter="all" aria-pressed="true">全部 <i>05</i></button>
-        <button class="chip" data-filter="risk" aria-pressed="false">能力与风险 <i>01</i></button>
-        <button class="chip" data-filter="cost" aria-pressed="false">模型与成本 <i>02</i></button>
-        <button class="chip" data-filter="prod" aria-pressed="false">产品形态 <i>01</i></button>
-        <button class="chip" data-filter="pol" aria-pressed="false">监管 <i>01</i></button>
-      </div>
+      <div class="chips" id="chips" role="group" aria-label="按类别筛选"></div>
       <button class="toggle" id="compact" aria-pressed="false">
         <span class="sw" aria-hidden="true"></span>精简视图
       </button>
     </div>
 
-    <div id="items">
-      <!-- 01 -->
-      <article class="item reveal" id="item-1" data-cat="risk">
-        <div class="item__index">01</div>
-        <div class="item__body">
-          <div class="item__meta">
-            <span class="tag" data-c="risk">能力与风险</span>
-            <span class="sep"></span>
-            <time datetime="2026-12-01">2026-12-01</time>
-            <span class="sep"></span>
-            <span class="src">aisi.gov.uk</span>
-          </div>
-          <h3 class="item__title">英国 AISI：GPT-6.2 Astra 用 5 小时 18 分攻破其「最难」网络靶场</h3>
-          <div class="item__what">
-            <span class="label">发生了什么</span>
-            <p>英国 AI 安全研究所（AISI）公布，其耗时 5 个月设计、加固的模拟企业网络靶场 Zero Energy（未预埋任何攻击路径），被 GPT-6.2 Astra 在 12 次运行中全部攻破，最快一次 5 小时 18 分、估算成本约 50 美元；上一代 GPT-6 Astra 有效运行的 11 次也全部攻破（中位成本 429 美元），7 月发布的 GPT-5.6 Sol 则所有尝试均失败。AISI 特别指出，两代模型都表现出「自主做原创安全研究」的行为——自己提假设、做实验、现造工具，这是此前靶场里没见过的。</p>
-          </div>
-          <div class="item__why">
-            <span class="label">为什么值得关注</span>
-            <p>这是第三方机构第一次独立验证 OpenAI 自评的「Critical」网络安全能力档位，而且 AISI 明确说结论是「下限而非上限」。同时要看清限制条件：测试关闭了模型部署时的安全护栏、断网、无人防守，且靶场存在一处配置错误让模型起点权限高于设计预期。对防守方的含义不是「网络已被攻破」，而是「多步攻击链的时间成本被压缩到小时级」。英国 NCSC 同日发文，要求机构重估风险。</p>
-          </div>
-          <div class="item__links">
-            <a class="link" href="https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" target="_blank" rel="noopener">
-              AISI 原始博客
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
+    <div id="items"></div>
+    <div id="also"></div>
+  </div>
+</section>
 
-      <!-- 02 -->
-      <article class="item reveal" id="item-2" data-cat="cost">
-        <div class="item__index">02</div>
-        <div class="item__body">
-          <div class="item__meta">
-            <span class="tag" data-c="cost">模型与成本</span>
-            <span class="sep"></span>
-            <time datetime="2026-12-01">2026-12-01</time>
-            <span class="sep"></span>
-            <span class="src">aboutamazon.com / openai.com</span>
-          </div>
-          <h3 class="item__title">AWS re:Invent：一边开源万亿参数 Ergo，一边把 GPT-6.2 Cyber 摆上 Bedrock</h3>
-          <div class="item__what">
-            <span class="label">发生了什么</span>
-            <p>12 月 1 日 keynote 上，AWS 发布自研开放权重模型 <b>Amazon Ergo</b>——MoE 架构，总参数 1.1 万亿、单 token 激活 550 亿、100 万 token 上下文，在 Bedrock 上跑出 400+ token/s（Turbo 模式 2,200 token/s），定价 1 美元/百万输入、3 美元/百万输出，权重可在 Hugging Face 下载、用 vLLM/SGLang 自部署。同日 OpenAI 与 AWS 宣布扩大合作：GPT-6.2 Cyber 即将上 Bedrock，符合条件的客户可经 Daybreak Red/Blue 提前用；面向医疗、金融、能源等关键行业提供最高 2,500 万美元 AWS 额度；并首次组建 AWS+OpenAI 联合前置工程（FDE）团队进客户现场。</p>
-          </div>
-          <div class="item__why">
-            <span class="label">为什么值得关注</span>
-            <p>两条新闻指向同一个变化——<b>云厂商正在同时做「模型供应方」和「模型分发层」</b>。Ergo 把「前沿开源权重」的价格锚拉到 1/3 美元档，且用自研 Trainium3 承载，等于把成本和部署地点一起交到客户手里；而 OpenAI 把专攻攻防的 Cyber 模型放进 Bedrock，说明高风险能力正在以「受控计划 + 行业额度」的方式商品化。对开发者的实际影响：选型维度从「谁最强」变成「跑在哪、按什么价、受什么治理」。</p>
-          </div>
-          <div class="item__links">
-            <a class="link" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">
-              Introducing Amazon Ergo
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-            <a class="link" href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">
-              OpenAI × AWS 合作扩大
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 03 -->
-      <article class="item reveal" id="item-3" data-cat="cost">
-        <div class="item__index">03</div>
-        <div class="item__body">
-          <div class="item__meta">
-            <span class="tag" data-c="cost">模型与成本</span>
-            <span class="sep"></span>
-            <time datetime="2026-12-03">2026-12-03</time>
-            <span class="sep"></span>
-            <span class="src">minimax.io</span>
-          </div>
-          <h3 class="item__title">MiniMax M4：2.74 万亿参数发布了，但权重没放</h3>
-          <div class="item__what">
-            <span class="label">发生了什么</span>
-            <p>12 月 3 日晚，MiniMax 发布原生多模态旗舰 M4：总参数 2.74 万亿、单 token 激活 660 亿、100 万 token 上下文，API 定价 0.8/3.1 美元每百万输入/输出。技术卖点是为「算力受限」做的架构改造：68 层注意力全部改用稀疏注意力 MSA2，单 token KV 缓存降到上一代约 1/4，预填充/解码吞吐分别提升 4.48 倍和 8 倍；配套 MFlashKV 把大部分 KV 缓存放到 SSD。模型已在华为昇腾 950DT、平头哥真武 M890 上完成推理部署。但官方博客写明：权重将在内部及第三方安全评测完成后「未来几周内」开放。</p>
-          </div>
-          <div class="item__why">
-            <span class="label">为什么值得关注</span>
-            <p>一是它把「在受限 HBM 上把吞吐做上去」当成核心卖点，昇腾 950DT 在 HBM 容量只有 GB300 一半、算力约 13% 的前提下，官方称 100 TPS 输出时解码吞吐达 GB300 上 Kimi K3.1 的 3 倍（该数据援引 SemiAnalysis，非独立复现）。二是「开源」的默认动作变了：<b>先亮能力、先卖 API、后放权重</b>，在权重放出前，所有榜单数字都无法被外部验证。三是官方承认公开版削弱了部分网络安全能力（破解前沿密码方案、逃逸沙箱），另设需审核的 Cyber 版——模型能力的风险分级开始写进发布说明。</p>
-          </div>
-          <div class="item__links">
-            <a class="link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener">
-              MiniMax M4 技术博客
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 04 -->
-      <article class="item reveal" id="item-4" data-cat="prod">
-        <div class="item__index">04</div>
-        <div class="item__body">
-          <div class="item__meta">
-            <span class="tag" data-c="prod">产品形态</span>
-            <span class="sep"></span>
-            <time datetime="2026-12-02">2026-12-02</time>
-            <span class="sep"></span>
-            <span class="src">blog.google</span>
-          </div>
-          <h3 class="item__title">Google 发布 Gemini 4 Live / Live Translate：首音延迟 0.39 秒</h3>
-          <div class="item__what">
-            <span class="label">发生了什么</span>
-            <p>12 月 2 日，Google DeepMind 发布两款实时音频模型。Gemini 4 Live 把「收到请求到开口」的延迟从上一代 1 秒以上压到 0.39 秒（提速 3 倍以上），并支持按需调高思考档位、复杂请求先口头回应再后台并行调工具，Tau Voice v2 从 65.1% 升到 79.6%；新增「主动视频」预览，能盯着摄像头/屏幕，画面变化时不等提问就主动开口（视障辅助应用 Aira 在试点）。Gemini 4 Live Translate 支持 70+ 语言实时互译，起译等待从 3 秒以上降到 2 秒以内，并加入自动回声消除。两款模型已进 Gemini 应用、Search Live、Google 翻译、Meet、AI Studio 与 Live API，12 月 10 日开售的 Gemini 智能眼镜同步搭载。</p>
-          </div>
-          <div class="item__why">
-            <span class="label">为什么值得关注</span>
-            <p>亚秒级首音 + 可调的「边想边说」，把语音 agent 从「能对话」推到「可以插话、可以被打断、可以主动提醒」，<b>这是产品形态的变化而不是跑分变化</b>。同时它是「模型 + 硬件 + 系统入口」同日铺开的样本：同一套模型同时落到搜索、翻译、会议、眼镜四个入口，语音交互的默认体验被一次性改写。</p>
-          </div>
-          <div class="item__links">
-            <a class="link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">
-              Google 官方发布
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 05 -->
-      <article class="item reveal" id="item-5" data-cat="pol">
-        <div class="item__index">05</div>
-        <div class="item__body">
-          <div class="item__meta">
-            <span class="tag" data-c="pol">监管</span>
-            <span class="sep"></span>
-            <time datetime="2026-12-02">2026-12-02</time>
-            <span class="sep"></span>
-            <span class="src">commission.europa.eu</span>
-          </div>
-          <h3 class="item__title">欧盟 AI Act：两项义务 12 月 2 日正式生效，开始能开罚单</h3>
-          <div class="item__what">
-            <span class="label">发生了什么</span>
-            <p>12 月 2 日起，AI Act 新增禁令生效——禁止在欧盟投放、使用会生成未经同意的私密/性化内容（nudification）及儿童性虐待材料的 AI 系统，违反者最高罚 3,500 万欧元或全球年营业额 7%。同日，针对 2026 年 8 月 2 日前已上市生成式系统的<b>合成内容机器可读标识</b>过渡期结束，文本/图片/音频/视频输出必须可被机器识别为 AI 生成，违反者最高 1,500 万欧元或全球营业额 3%。附件三所列高风险系统的义务排到 2027-12-02。</p>
-          </div>
-          <div class="item__why">
-            <span class="label">为什么值得关注</span>
-            <p>这是「宣示」转「执行」的节点，且具有域外效力——只要产品在欧盟市场提供服务就受约束，出海团队要按「提供者」身份承担最高一档责任。工程上真正的难点在于：欧盟统一的标识技术标准与检测互操作细则仍未定稿，而压缩、转码、截图等常规处理很容易让水印失效，标注义务实际上会落到模型侧防护 + 平台侧检测两条链路上。两档罚则也常被混为一谈，<b>3% 是标识义务、7% 是禁止性条款</b>。</p>
-          </div>
-          <div class="item__links">
-            <a class="link" href="https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en" target="_blank" rel="noopener">
-              欧盟委员会公告
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-            <a class="link" href="https://m.eeo.com.cn/2026/1202/1110206.shtml" target="_blank" rel="noopener">
-              标识义务中文报道
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
+<!-- ================= RESULTS（当期交付） ================= -->
+<section class="section dark" id="results">
+  <div class="wrap">
+    <div class="eyebrow mono reveal">03 / Delivery</div>
+    <div class="section__head">
+      <h2 class="reveal d1" id="resTitle">第 01 期，交付了什么。</h2>
+      <p class="note reveal d2">一期周报的产出可以被数清楚：几条、多少链接、覆盖几类、读多久。</p>
     </div>
 
-    <div class="also reveal">
-      <div class="also__head mono">顺带一提 · 未单列，但同期一手信息</div>
-      <div class="also__grid">
-        <div class="also__item">
-          <h4>Claude Managed Agents for Amazon Bedrock 公测（12-01）</h4>
-          <p>AWS 托管 agent 运行时，工具跑在客户自己账号的 AgentCore 沙箱里，14 个区域开放、不额外收费。</p>
-          <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener">AWS 公告</a>
-        </div>
-        <div class="also__item">
-          <h4>Trainium3SR / Trainium4 路线（12-01）</h4>
-          <p>新的推理加速系统（Trainium3 + SRAM 芯片），Ergo 的 2,200 token/s Turbo 模式即跑在上面；Trainium4 定于 2027 年下半年量产。</p>
-          <a href="https://aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">re:Invent 汇总</a>
-        </div>
-      </div>
+    <div class="res__stats" id="resStats"></div>
+
+    <div class="quote reveal" id="resQuote"></div>
+
+    <div class="cover reveal d1" id="resCover"></div>
+  </div>
+</section>
+
+<!-- ================= ARCHIVE ================= -->
+<section class="section" id="archive">
+  <div class="wrap">
+    <div class="eyebrow mono reveal">04 / Archive</div>
+    <div class="section__head">
+      <h2 class="reveal d1">按周归档，<br />一期不落。</h2>
+      <p class="note reveal d2">每期对应一个覆盖周期、一个数据对象。点任意一行，回到当期的五条内容。</p>
     </div>
+
+    <div class="arc-sum reveal" id="arcSum"></div>
+    <div id="archiveList"></div>
+    <p class="arc-note reveal">每期覆盖一个自然周，日期取该周最后一天；历史各期保持发布时的原样，勘误在最新一期标注。</p>
   </div>
 </section>
 
@@ -985,10 +836,79 @@ section[id],.item{scroll-margin-top:88px}
   </div>
 </section>
 
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="eyebrow mono reveal">06 / How it's made</div>
+    <div class="section__head">
+      <h2 class="reveal d1">每一期，<br />都是同一套流程。</h2>
+      <p class="note reveal d2">从采集到成稿共五步，顺序固定。固定的流程，才能保证在不同的一周里，给出同样可靠的东西。</p>
+    </div>
+
+    <div class="pipe">
+      <div class="pipe__step reveal">
+        <span class="n">STEP 01</span>
+        <h4>采集</h4>
+        <p>官方博客、监管公告、独立评测机构。</p>
+      </div>
+      <div class="pipe__step reveal d1">
+        <span class="n">STEP 02</span>
+        <h4>核验</h4>
+        <p>转载日期不计，只认原始发布日。</p>
+      </div>
+      <div class="pipe__step reveal d2">
+        <span class="n">STEP 03</span>
+        <h4>标注</h4>
+        <p>自报数据写条件，争议保留分歧。</p>
+      </div>
+      <div class="pipe__step reveal d3">
+        <span class="n">STEP 04</span>
+        <h4>排序</h4>
+        <p>按影响半径排，不按发布会声量。</p>
+      </div>
+      <div class="pipe__step reveal d4">
+        <span class="n">STEP 05</span>
+        <h4>输出</h4>
+        <p>5 条三段式，附链接，3 分钟读完。</p>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat reveal d1">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 14l3 3-3 3" /><path d="M20 17h-6"/>
+        </svg>
+        <h3>固定的三段式</h3>
+        <p>每条只有三块：<b>发生了什么</b>（事实与数字）、<b>为什么值得关注</b>（对决策的含义）、<b>一手链接</b>（可点开核对）。结构不变，读起来就没有适应成本。</p>
+        <div class="micro">What / Why / Source</div>
+      </article>
+
+      <article class="feat reveal d2">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.9"/>
+          <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.1"/>
+        </svg>
+        <h3>一手源强制</h3>
+        <p>每条至少附一个可打开的原始链接。媒体稿只在核对数字口径时使用，<b>不作为条目成立的理由</b>。</p>
+        <div class="micro">Every item has a primary source</div>
+      </article>
+
+      <article class="feat reveal d3">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+        </svg>
+        <h3>按周可回溯</h3>
+        <p>每期独立成档，五条内容保持原样。新增一周只多一份数据，历史各期的判断不会被后来的结论改写。</p>
+        <div class="micro">One week, one record</div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ================= USE CASES ================= -->
 <section class="section" id="usecases">
   <div class="wrap">
-    <div class="eyebrow mono reveal">06 / Who it's for</div>
+    <div class="eyebrow mono reveal">07 / Who it's for</div>
     <div class="section__head">
       <h2 class="reveal d1">谁在用它，<br />用它做什么。</h2>
       <p class="note reveal d2">同一份 5 条，在不同角色手里会变成不同的东西：一个选型依据、一份合规清单、一场周会的议程。</p>
@@ -1039,63 +959,59 @@ section[id],.item{scroll-margin-top:88px}
           <span class="uc__n">04 / RESEARCH</span>
         </div>
         <h3>研究与投资看趋势</h3>
-        <p>关注的是能力边界与成本曲线的位移，而不是单点跑分。本期三条线索——第三方实测、云厂商分发、监管执行——指向同一个方向。</p>
-        <div class="uc__tags"><span>趋势</span><span>成本曲线</span><span>风险</span></div>
+        <p>关注的是能力边界与成本曲线的位移，而不是单点跑分。跨期连着读，能看出哪些变化是单周噪音、哪些在连续几周里累积成方向。</p>
+        <div class="uc__tags"><span>趋势</span><span>成本曲线</span><span>跨期对比</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= RESULTS ================= -->
-<section class="section dark" id="results">
+<!-- ================= BACKGROUND ================= -->
+<section class="section" id="background">
   <div class="wrap">
-    <div class="eyebrow mono reveal">07 / Delivery</div>
+    <div class="eyebrow mono reveal">08 / Background</div>
     <div class="section__head">
-      <h2 class="reveal d1">第 01 期，交付了什么。</h2>
-      <p class="note reveal d2">一期周报的产出可以被数清楚：几条、多少链接、覆盖几类、读多久。</p>
+      <h2 class="reveal d1">信息不缺，<br />判断才稀缺。</h2>
+      <p class="note reveal d2">每天都有新模型、新榜单、新发布会。真正的问题只有一个：这些变化里，哪些会改变你下周的技术决策？</p>
     </div>
 
-    <div class="res__stats">
-      <div class="res__stat reveal">
-        <div class="v"><span data-count="5">5</span><i>条</i></div>
-        <div class="k">精选条目</div>
-        <div class="d">4 类配额全覆盖</div>
+    <div class="bg-grid">
+      <div class="reveal d1">
+        <p class="bg-lead">AI 领域的信息产出，早已超过一个人能读的带宽。而<mark>热度与变化并不成正比</mark>：声量最大的那件事，可能什么也没改变。</p>
+        <div class="bg-copy">
+          <p>大多数周报在做「汇总」——把一周的新闻排在一起，交给读者自己筛。这份周报做的是「判断」：先用一套固定的标准把噪音剔掉，再把剩下的 5 条，用统一的结构讲清楚。</p>
+          <p>所以它很短，也所以它按周留档。短到可以在一次通勤里读完；留档，是为了三个月后回头看，能判断当时那条结论到底站不站得住。</p>
+        </div>
       </div>
-      <div class="res__stat reveal d1">
-        <div class="v"><span data-count="9">9</span><i>个</i></div>
-        <div class="k">一手链接</div>
-        <div class="d">0 条仅靠媒体稿</div>
-      </div>
-      <div class="res__stat reveal d2">
-        <div class="v"><span data-count="3">3</span><i>min</i></div>
-        <div class="k">平均阅读时长</div>
-        <div class="d">通勤 / 一杯咖啡</div>
-      </div>
-      <div class="res__stat reveal d3">
-        <div class="v"><span data-count="6">6</span><i>条</i></div>
-        <div class="k">可复用筛选标准</div>
-        <div class="d">每期照此执行</div>
-      </div>
+
+      <ul class="probs reveal d2">
+        <li>
+          <span class="pn">01</span>
+          <div>
+            <h3>噪音与信号同速增长</h3>
+            <p>发布会声量、榜单截图、二次转载同时涌入。热搜上很热闹的事，未必改变了任何东西。</p>
+          </div>
+        </li>
+        <li>
+          <span class="pn">02</span>
+          <div>
+            <h3>一手信息在转述中变形</h3>
+            <p>数字被四舍五入，限定条件被省略，「最强」「颠覆」成了默认措辞，读者无从核对。</p>
+          </div>
+        </li>
+        <li>
+          <span class="pn">03</span>
+          <div>
+            <h3>缺少可比较的口径</h3>
+            <p>厂商自报数据、第三方实测、媒体估算混在一处，没人告诉你哪一条能当依据。</p>
+          </div>
+        </li>
+      </ul>
     </div>
 
-    <div class="quote reveal">
-      <span class="qm">本期结论</span>
-      <blockquote>能力、供给与治理，在同一个月里同时移动：模型从「能不能做」走到<b>「被第三方实测做过了」</b>，供给从「API 价格」走到<b>「权重与芯片在哪里」</b>，治理从「宣示」走到<b>「可以开罚单」</b>。三条线索互不相干，却指向同一个判断——选型的默认问题，已经不再是「谁最强」。</blockquote>
-    </div>
-
-    <div class="cover reveal d1">
-      <div>
-        <div class="ck">时间窗</div>
-        <div class="cv">2026-11-30 — 12-06，按一手发布日计</div>
-      </div>
-      <div>
-        <div class="ck">覆盖类别</div>
-        <div class="cv">能力与风险 · 模型与成本 · 产品形态 · 监管</div>
-      </div>
-      <div>
-        <div class="ck">编辑原则</div>
-        <div class="cv">一手源优先 · 标注口径 · 保留分歧</div>
-      </div>
+    <div class="statement reveal d2">
+      <span class="k">The only job</span>
+      <p>把一周的信息，压缩成 5 个可以拿来用的判断 —— 这是这份周报唯一要做的事。</p>
     </div>
   </div>
 </section>
@@ -1108,17 +1024,9 @@ section[id],.item{scroll-margin-top:88px}
         <b>AI 动态周报</b>
         <span>WEEKLY AI DIGEST · 每周一期</span>
       </div>
-      <div class="foot__meta">
-        <div><span>本期</span><b>No.01 · 2026 W49</b></div>
-        <div><span>条目</span><b>5 条 / 9 个一手链接</b></div>
-        <div><span>数据截至</span><b>2026-12-06</b></div>
-        <div><span>筛选标准</span><b>v1 · 6 条</b></div>
-      </div>
+      <div class="foot__meta" id="footMeta"></div>
     </div>
-    <div class="foot__bottom">
-      <span>只保留「发生了什么 + 为什么值得关注 + 一手链接」</span>
-      <span>READ TIME ≈ 3 MIN</span>
-    </div>
+    <div class="foot__bottom" id="footBottom"></div>
   </div>
 </footer>
 
@@ -1126,137 +1034,443 @@ section[id],.item{scroll-margin-top:88px}
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11.5V2.5M3 6.5L7 2.5l4 4"/></svg>
 </button>
 
+<script src="data/issues.js"></script>
 <script>
-(function(){
+(function () {
   "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- scroll progress + nav state + back to top ---------- */
-  var nav = document.getElementById("nav");
-  var prog = document.getElementById("prog");
-  var toTop = document.getElementById("totop");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DATA = window.AI_WEEKLY_DATA || null;
+  var CATS = (DATA && DATA.meta && DATA.meta.categories) || {};
+  var ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>';
+  var RIGHT = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2l4 4-4 4"/></svg>';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function pad2(n) { n = String(n); return n.length < 2 ? "0" + n : n; }
+  function md(d) { return d.slice(5).replace("-", "."); }
+  function full(d) { return d.replace(/-/g, "."); }
+  function catLabel(k) { return (CATS[k] && CATS[k].label) || k; }
+  function isoWeek(str) {
+    var d = new Date(str + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + 3);
+    var y = d.getUTCFullYear();
+    var f = new Date(Date.UTC(y, 0, 4));
+    f.setUTCDate(f.getUTCDate() - ((f.getUTCDay() + 6) % 7) + 3);
+    return { year: y, week: 1 + Math.round((d - f) / 604800000) };
+  }
+
+  /* ---------- 数据整理 ---------- */
+  var issues = ((DATA && DATA.issues) || []).slice().sort(function (a, b) {
+    return a.end < b.end ? -1 : a.end > b.end ? 1 : 0;
+  });
+  issues.forEach(function (it, i) { if (!it.no) it.no = i + 1; });
+
+  var CRIT = document.querySelectorAll("#method .meth").length;
+
+  function chars(it) {
+    var n = 0;
+    (it.items || []).forEach(function (x) {
+      n += (x.title || "").length + (x.what || "").length + (x.why || "").length;
+    });
+    return n;
+  }
+  function readMin(it) { return it.readMinutes || Math.max(1, Math.round(chars(it) / 420)); }
+  function linkCount(it) {
+    var n = 0;
+    (it.items || []).forEach(function (x) { n += (x.links || []).length; });
+    (it.extras || []).forEach(function (x) { n += (x.links || []).length; });
+    return n;
+  }
+  function catKeys(it) {
+    var seen = {}, out = [];
+    (it.items || []).forEach(function (x) {
+      if (x.cat && !seen[x.cat]) { seen[x.cat] = 1; out.push(x.cat); }
+    });
+    return out;
+  }
+
+  var state = { idx: 0, filter: "all" };
+
+  /* ---------- 渲染 ---------- */
+  function latestIdx() { return issues.length - 1; }
+  function isLatest() { return state.idx === latestIdx(); }
+
+  function renderHero(it) {
+    var w = isoWeek(it.end);
+    var n = (it.items || []).length;
+
+    $("navIssue").textContent = "NO." + pad2(it.no) + " / " + w.year + ".W" + pad2(w.week);
+    $("heroRange").textContent = full(it.start) + " — " + md(it.end);
+    $("heroCount").textContent = n;
+    $("heroLabel").textContent = isLatest() ? "本周主线" : "当期主线";
+    $("heroMainline").innerHTML = it.headline || "";
+
+    $("heroStats").innerHTML =
+      '<div><span class="v" data-count="' + n + '">' + n + '</span><small>条精选</small></div>' +
+      '<div><span class="v" data-count="' + readMin(it) + '" data-prefix="≈">' + readMin(it) + '</span><small>分钟读完</small></div>' +
+      '<div><span class="v" data-count="' + linkCount(it) + '">' + linkCount(it) + '</span><small>个一手链接</small></div>' +
+      '<div><span class="v" data-count="' + CRIT + '">' + CRIT + '</span><small>条筛选标准</small></div>';
+
+    $("tocLabel").textContent = isLatest() ? "本期速览" : "第 " + pad2(it.no) + " 期速览";
+    $("tocCount").textContent = pad2(n) + " ITEMS";
+    $("tocList").innerHTML = (it.items || []).map(function (x, i) {
+      return '<li><a href="#item-' + (i + 1) + '"><span class="n">' + pad2(i + 1) + '</span>' +
+        '<div class="toc__txt"><p>' + esc(x.title) + '</p>' +
+        '<span class="t">' + esc(catLabel(x.cat)) + ' · ' + (x.date || "").slice(5).replace("-", "-") + '</span></div></a></li>';
+    }).join("");
+
+    $("wkOlder").disabled = state.idx <= 0;
+    $("wkNewer").disabled = state.idx >= latestIdx();
+    $("wkCount").textContent = "第 " + pad2(it.no) + " / 共 " + pad2(issues.length) + " 期";
+  }
+
+  function renderIssueBar(it) {
+    var w = isoWeek(it.end);
+    var latest = isLatest();
+    $("issueBar").innerHTML =
+      '<div class="issuebar fade">' +
+        '<p><b>第 ' + pad2(it.no) + ' 期</b><span class="dot"></span>' +
+          w.year + '.W' + pad2(w.week) + '<span class="dot"></span>' +
+          full(it.start) + ' — ' + md(it.end) + '<span class="dot"></span>' +
+          (it.items || []).length + ' 条 · ' + linkCount(it) + ' 个一手链接' +
+          (latest ? '<span class="pill">最新</span>' : '') +
+        '</p>' +
+        '<div class="issuebar__act">' +
+          (it.md ? '<a class="ghost" href="' + esc(it.md) + '">Markdown 原文</a>' : '') +
+          (latest ? '' : '<button type="button" class="ghost" data-latest>回到最新 ' + RIGHT + '</button>') +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderControls(it) {
+    var counts = { all: (it.items || []).length };
+    (it.items || []).forEach(function (x) {
+      counts[x.cat] = (counts[x.cat] || 0) + 1;
+    });
+    var keys = Object.keys(CATS).filter(function (k) { return counts[k]; });
+    Object.keys(counts).forEach(function (k) {
+      if (k !== "all" && keys.indexOf(k) === -1) keys.push(k);
+    });
+
+    var html = '<button type="button" class="chip" data-filter="all" aria-pressed="' + (state.filter === "all") + '">全部 <i>' + pad2(counts.all) + '</i></button>';
+    keys.forEach(function (k) {
+      html += '<button type="button" class="chip" data-filter="' + esc(k) + '" aria-pressed="' + (state.filter === k) + '">' +
+        esc(catLabel(k)) + ' <i>' + pad2(counts[k]) + '</i></button>';
+    });
+    $("chips").innerHTML = html;
+  }
+
+  function renderItems(it) {
+    var n = (it.items || []).length;
+    $("digestTitle").textContent = isLatest() ? "本期 " + n + " 条。" : "第 " + pad2(it.no) + " 期 · " + n + " 条。";
+    var html = (it.items || []).map(function (x, i) {
+      var links = (x.links || []).map(function (l) {
+        return '<a class="link" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ARROW + '</a>';
+      }).join("");
+      return '<article class="item fade" id="item-' + (i + 1) + '" data-cat="' + esc(x.cat) + '" style="animation-delay:' + Math.min(i * 50, 320) + 'ms">' +
+        '<div class="item__index">' + pad2(i + 1) + '</div>' +
+        '<div class="item__body">' +
+          '<div class="item__meta">' +
+            '<span class="tag" data-c="' + esc(x.cat) + '">' + esc(catLabel(x.cat)) + '</span>' +
+            '<span class="sep"></span>' +
+            '<time datetime="' + esc(x.date) + '">' + esc(x.date) + '</time>' +
+            (x.src ? '<span class="sep"></span><span class="src">' + esc(x.src) + '</span>' : '') +
+          '</div>' +
+          '<h3 class="item__title">' + esc(x.title) + '</h3>' +
+          '<div class="item__what"><span class="label">发生了什么</span><p>' + (x.what || "") + '</p></div>' +
+          '<div class="item__why"><span class="label">为什么值得关注</span><p>' + (x.why || "") + '</p></div>' +
+          '<div class="item__links">' + links + '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+    $("items").innerHTML = html;
+  }
+
+  function renderAlso(it) {
+    var extras = it.extras || [];
+    if (!extras.length) { $("also").innerHTML = ""; $("also").hidden = true; return; }
+    $("also").hidden = false;
+    $("also").innerHTML = '<div class="also fade" style="animation-delay:160ms">' +
+      '<div class="also__head mono">顺带一提 · 未单列，但同期一手信息</div>' +
+      '<div class="also__grid">' + extras.map(function (x) {
+        var links = (x.links || []).map(function (l) {
+          return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+        }).join("");
+        return '<div class="also__item"><h4>' + esc(x.title) + '</h4><p>' + (x.desc || "") + '</p>' + links + '</div>';
+      }).join("") + '</div></div>';
+  }
+
+  function renderResults(it) {
+    var w = isoWeek(it.end);
+    $("resTitle").textContent = "第 " + pad2(it.no) + " 期，交付了什么。";
+    $("resStats").innerHTML =
+      '<div class="res__stat reveal"><div class="v"><span data-count="' + (it.items || []).length + '">' + (it.items || []).length + '</span><i>条</i></div>' +
+        '<div class="k">精选条目</div><div class="d">' + catKeys(it).length + ' 类配额覆盖</div></div>' +
+      '<div class="res__stat reveal d1"><div class="v"><span data-count="' + linkCount(it) + '">' + linkCount(it) + '</span><i>个</i></div>' +
+        '<div class="k">一手链接</div><div class="d">媒体稿仅作交叉核对</div></div>' +
+      '<div class="res__stat reveal d2"><div class="v"><span data-count="' + readMin(it) + '">' + readMin(it) + '</span><i>min</i></div>' +
+        '<div class="k">平均阅读时长</div><div class="d">通勤 / 一杯咖啡</div></div>' +
+      '<div class="res__stat reveal d3"><div class="v"><span data-count="' + CRIT + '">' + CRIT + '</span><i>条</i></div>' +
+        '<div class="k">可复用筛选标准</div><div class="d">每期照此执行</div></div>';
+
+    $("resQuote").innerHTML =
+      '<span class="qm">' + (isLatest() ? "本期结论" : "当期结论") + '</span>' +
+      '<blockquote>' + (it.conclusion || "") + '</blockquote>';
+
+    $("resCover").innerHTML =
+      '<div><div class="ck">时间窗</div><div class="cv">' + full(it.start) + ' — ' + full(it.end) + '，按一手发布日计</div></div>' +
+      '<div><div class="ck">覆盖类别</div><div class="cv">' + catKeys(it).map(catLabel).map(esc).join(' · ') + '</div></div>' +
+      '<div><div class="ck">期次</div><div class="cv">No.' + pad2(it.no) + ' · ' + w.year + ' W' + pad2(w.week) + '（共 ' + pad2(issues.length) + ' 期归档）</div></div>';
+  }
+
+  function renderArchive() {
+    if (!issues.length) return;
+    var newest = issues[latestIdx()];
+    var wn = isoWeek(newest.end);
+    $("arcSum").innerHTML =
+      '<span class="k">Archive index</span>' +
+      '<span class="v">共 ' + pad2(issues.length) + ' 期 · 最新 ' + wn.year + '.W' + pad2(wn.week) +
+      ' · 覆盖 ' + full(issues[0].start) + ' — ' + full(newest.end) + '</span>';
+
+    var groups = {};
+    issues.forEach(function (it, i) {
+      var y = isoWeek(it.end).year;
+      (groups[y] = groups[y] || []).push({ it: it, i: i });
+    });
+
+    $("archiveList").innerHTML = Object.keys(groups).sort(function (a, b) { return b - a; }).map(function (y) {
+      var rows = groups[y].sort(function (a, b) { return a.it.end < b.it.end ? 1 : -1; });
+      var body = rows.map(function (row) {
+        var it = row.it, w = isoWeek(it.end);
+        var cur = row.i === state.idx;
+        var latest = row.i === latestIdx();
+        return '<li><button type="button" class="arc__btn" data-idx="' + row.i + '"' + (cur ? ' aria-current="true"' : '') + '>' +
+          '<span class="arc__no">No.' + pad2(it.no) + '</span>' +
+          '<span class="arc__wk">' + w.year + '.W' + pad2(w.week) + '</span>' +
+          '<span class="arc__range">' + md(it.start) + ' — ' + md(it.end) + '</span>' +
+          '<span class="arc__main">' + (it.summary || it.headline || "") + (latest ? '<i class="pill">最新</i>' : '') + '</span>' +
+          '<span class="arc__n">' + (it.items || []).length + ' 条</span>' +
+          '<span class="arc__cta">' + (cur ? '当前' : '查看') + '</span>' +
+        '</button></li>';
+      }).join("");
+      return '<div class="arc-year"><span class="y">' + y + '</span><span class="l"></span><span class="c">' + pad2(rows.length) + ' 期</span></div>' +
+        '<ol class="arc">' + body + '</ol>';
+    }).join("");
+  }
+
+  function renderFoot(it) {
+    var w = isoWeek(it.end);
+    $("footMeta").innerHTML =
+      '<div><span>当前期</span><b>No.' + pad2(it.no) + ' · ' + w.year + ' W' + pad2(w.week) + '</b></div>' +
+      '<div><span>条目</span><b>' + (it.items || []).length + ' 条 / ' + linkCount(it) + ' 个一手链接</b></div>' +
+      '<div><span>覆盖周期</span><b>' + full(it.start) + ' — ' + full(it.end) + '</b></div>' +
+      '<div><span>归档</span><b>共 ' + pad2(issues.length) + ' 期</b></div>';
+    $("footBottom").innerHTML =
+      '<span>只保留「发生了什么 + 为什么值得关注 + 一手链接」</span>' +
+      '<span>UPDATED ' + full(issues[latestIdx()].end) + '</span>';
+  }
+
+  function applyFilter() {
+    var f = state.filter;
+    document.querySelectorAll("#items .item").forEach(function (it) {
+      var show = f === "all" || it.getAttribute("data-cat") === f;
+      it.classList.toggle("is-hidden", !show);
+      if (show && !reduce) {
+        it.style.animation = "none";
+        void it.offsetWidth;
+        it.style.animationDelay = "0ms";
+        it.style.animation = "fadeUp .45s cubic-bezier(.22,.61,.36,1) both";
+      }
+    });
+    document.querySelectorAll("#chips .chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-filter") === f));
+    });
+  }
+
+  function countUp(el, target) {
+    if (reduce) { el.textContent = target; return; }
+    var start = null, dur = 900;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(function () { el.textContent = target; }, dur + 400);
+  }
+  function initCounters(scope) {
+    if (!scope) return;
+    scope.querySelectorAll("[data-count]").forEach(function (el) {
+      var t = parseInt(el.getAttribute("data-count"), 10);
+      if (isNaN(t)) return;
+      if (reduce || !("IntersectionObserver" in window)) { el.textContent = t; return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { countUp(el, t); io.unobserve(el); }
+        });
+      }, { threshold: .5 });
+      io.observe(el);
+    });
+  }
+
+  function renderAll() {
+    var it = issues[state.idx];
+    renderHero(it);
+    renderIssueBar(it);
+    renderControls(it);
+    renderItems(it);
+    renderAlso(it);
+    renderResults(it);
+    renderArchive();
+    renderFoot(it);
+    applyFilter();
+    initCounters($("heroStats"));
+    initCounters($("resStats"));
+    document.title = "AI 动态周报 · 第 " + pad2(it.no) + " 期 · " + isoWeek(it.end).year + " W" + pad2(isoWeek(it.end).week);
+  }
+
+  /* ---------- 期次切换 ---------- */
+  function select(idx, opts) {
+    opts = opts || {};
+    if (!issues.length) return;
+    idx = Math.max(0, Math.min(latestIdx(), idx));
+    state.idx = idx;
+    state.filter = "all";
+    renderAll();
+
+    var it = issues[idx];
+    if (opts.hash !== false) {
+      try { history.replaceState(null, "", "#" + it.end); }
+      catch (e) { /* file:// 或被禁用时忽略 */ }
+    }
+    if (opts.scroll) {
+      var target = document.getElementById("digest");
+      if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    if (opts.top) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function idxOf(id) {
+    for (var i = 0; i < issues.length; i++) { if (issues[i].end === id) return i; }
+    return -1;
+  }
+
+  /* ---------- 交互绑定 ---------- */
+  $("chips").addEventListener("click", function (e) {
+    var btn = e.target.closest(".chip");
+    if (!btn) return;
+    state.filter = btn.getAttribute("data-filter");
+    applyFilter();
+  });
+
+  $("compact").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") === "true";
+    this.setAttribute("aria-pressed", String(!on));
+    $("items").classList.toggle("compact", !on);
+  });
+
+  $("archiveList").addEventListener("click", function (e) {
+    var btn = e.target.closest(".arc__btn");
+    if (!btn) return;
+    select(parseInt(btn.getAttribute("data-idx"), 10), { scroll: true });
+  });
+
+  $("issueBar").addEventListener("click", function (e) {
+    if (e.target.closest("[data-latest]")) select(latestIdx(), { scroll: true });
+  });
+
+  $("wkOlder").addEventListener("click", function () { select(state.idx - 1, { top: true }); });
+  $("wkNewer").addEventListener("click", function () { select(state.idx + 1, { top: true }); });
+
+  window.addEventListener("hashchange", function () {
+    var i = idxOf(location.hash.replace("#", ""));
+    if (i > -1 && i !== state.idx) { state.idx = i; state.filter = "all"; renderAll(); }
+  });
+
+  /* ---------- 滚动进度 / 导航状态 / 回到顶部 ---------- */
+  var nav = $("nav");
+  var prog = $("prog");
+  var toTop = $("totop");
   var heroH = document.querySelector(".hero").offsetHeight;
 
-  function onScroll(){
+  function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.transform = "scaleX(" + (h > 0 ? Math.min(y / h, 1) : 0) + ")";
     if (y > 80) nav.classList.add("solid"); else nav.classList.remove("solid");
     if (y > heroH * 0.7) toTop.classList.add("show"); else toTop.classList.remove("show");
   }
-  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { heroH = document.querySelector(".hero").offsetHeight; });
   onScroll();
 
-  toTop.addEventListener("click", function(){
-    window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 
   /* ---------- reveal ---------- */
   var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduce){
-    var rio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add("in"); rio.unobserve(e.target); }
+  if ("IntersectionObserver" in window && !reduce) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }
       });
-    }, {rootMargin:"0px 0px -8% 0px", threshold:.08});
-    reveals.forEach(function(el){ rio.observe(el); });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    reveals.forEach(function (el) { rio.observe(el); });
   } else {
-    reveals.forEach(function(el){ el.classList.add("in"); });
+    reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
   /* ---------- nav active ---------- */
-  var sections = ["background","features","digest","method","usecases","results"];
+  var sections = ["digest", "archive", "method", "features", "usecases", "background"];
   var links = {};
-  document.querySelectorAll(".nav__links a").forEach(function(a){
+  document.querySelectorAll(".nav__links a").forEach(function (a) {
     links[a.getAttribute("href").slice(1)] = a;
   });
-  if ("IntersectionObserver" in window){
-    var nio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
+  if ("IntersectionObserver" in window) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
         var id = e.target.id;
         if (!links[id]) return;
-        if (e.isIntersecting){
-          Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); });
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
           links[id].classList.add("active");
         }
       });
-    }, {rootMargin:"-30% 0px -60% 0px", threshold:0});
-    sections.forEach(function(id){
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+    sections.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) nio.observe(el);
     });
   }
 
   /* ---------- hero spotlight ---------- */
-  var glow = document.getElementById("glow");
+  var glow = $("glow");
   var hero = document.querySelector(".hero");
-  if (glow && !reduce && window.matchMedia("(pointer:fine)").matches){
-    hero.addEventListener("pointermove", function(e){
+  if (glow && !reduce && window.matchMedia("(pointer:fine)").matches) {
+    hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
       glow.style.setProperty("--mx", (e.clientX - r.left) + "px");
       glow.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   }
 
-  /* ---------- count up ---------- */
-  function countUp(el){
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    if (isNaN(target)) return;
-    if (reduce){ el.textContent = target; return; }
-    var start = null, dur = 1100;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-    setTimeout(function(){ el.textContent = target; }, dur + 500);
-  }
-  var counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window){
-    var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); }
-      });
-    }, {threshold:.6});
-    counters.forEach(function(el){ cio.observe(el); });
-  } else {
-    counters.forEach(function(el){ el.textContent = el.getAttribute("data-count"); });
+  /* ---------- 启动 ---------- */
+  if (!issues.length) {
+    document.querySelector(".hero__inner > div").insertAdjacentHTML("afterbegin",
+      '<div class="datawarn">未能读取 <b>data/issues.js</b>。请确认该文件与 index.html 同目录发布，且内容未被破坏。</div>');
+    return;
   }
 
-  /* ---------- filter ---------- */
-  var chips = document.querySelectorAll(".chip");
-  var items = document.querySelectorAll(".item");
-  chips.forEach(function(chip){
-    chip.addEventListener("click", function(){
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
-      chip.setAttribute("aria-pressed", "true");
-      var f = chip.getAttribute("data-filter");
-      items.forEach(function(it){
-        var show = (f === "all" || it.getAttribute("data-cat") === f);
-        it.classList.toggle("is-hidden", !show);
-        if (show && !reduce){
-          it.style.animation = "none";
-          void it.offsetWidth;
-          it.style.animation = "fadeUp .5s cubic-bezier(.22,.61,.36,1) both";
-        }
-      });
-    });
-  });
-  var styleEl = document.createElement("style");
-  styleEl.textContent = "@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}";
-  document.head.appendChild(styleEl);
-
-  /* ---------- compact mode ---------- */
-  var compactBtn = document.getElementById("compact");
-  var itemsWrap = document.getElementById("items");
-  compactBtn.addEventListener("click", function(){
-    var on = compactBtn.getAttribute("aria-pressed") === "true";
-    compactBtn.setAttribute("aria-pressed", String(!on));
-    itemsWrap.classList.toggle("compact", !on);
-  });
+  state.idx = latestIdx();
+  var fromHash = idxOf(location.hash.replace("#", ""));
+  if (fromHash > -1) state.idx = fromHash;
+  renderAll();
 })();
 </script>
 </body>
