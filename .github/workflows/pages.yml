@@ -1,0 +1,68 @@
+name: Build & Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 只读仓库内容 + 写 Pages + 用 OIDC 部署
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 检测：Front Matter 是否合法、json 清单与正文是否一致、
+      # 已提交的产物是否与 Markdown 同步（忘记跑 build 会在这里失败）
+      - name: 校验 Markdown 与产物
+        run: node tools/build.mjs --check
+
+      # 构建阶段生成 data/index.json（摘要清单）与 data/issues.json（页面数据）
+      - name: 生成数据
+        run: node tools/build.mjs
+
+      - name: 组装站点
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/
+          cp .nojekyll _site/
+          cp data/index.json data/issues.json _site/data/
+          cp data/*.md _site/data/
+          echo "---- _site ----"
+          find _site -type f | sort
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

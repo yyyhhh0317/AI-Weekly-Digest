@@ -263,12 +263,23 @@ h1.hero__title{
 .scroll-hint .arrow::after{content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;background:var(--accent-l);animation:drop 2.4s var(--ease) infinite}
 @keyframes drop{0%{top:-34px}60%,100%{top:34px}}
 
-/* 数据缺失提示 */
+/* 数据缺失 / 加载失败提示 */
 .datawarn{
   border:1px solid var(--accent);border-left-width:3px;background:#FBF9F4;
   padding:16px 18px;font-size:13.5px;color:var(--ink-2);margin-bottom:20px;
 }
 .datawarn[hidden]{display:none}
+.hero__warn{
+  margin-top:clamp(22px,3vw,30px);
+  border:1px solid #43392F;border-left:2px solid var(--accent-l);
+  background:#191713;color:#C9C2B2;border-radius:var(--r);
+  padding:14px 16px;font-size:13.2px;line-height:1.85;max-width:52ch;
+}
+.hero__warn b{color:#F3EFE6}
+.hero__warn code{
+  font-family:var(--font-mono);font-size:11.6px;color:#F0E9DA;
+  background:rgba(255,255,255,.07);padding:1px 6px;border-radius:2px;
+}
 
 /* ============ Issue bar（当期信息条） ============ */
 .issuebar{
@@ -1034,13 +1045,12 @@ section[id],.item{scroll-margin-top:88px}
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11.5V2.5M3 6.5L7 2.5l4 4"/></svg>
 </button>
 
-<script src="data/issues.js"></script>
 <script>
-(function () {
+/* 页面只负责渲染：内容来自 data/issues.json（由 tools/build.mjs 从 data/*.md 生成） */
+function boot(DATA) {
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var DATA = window.AI_WEEKLY_DATA || null;
   var CATS = (DATA && DATA.meta && DATA.meta.categories) || {};
   var ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3v4.5"/></svg>';
   var RIGHT = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2l4 4-4 4"/></svg>';
@@ -1471,7 +1481,53 @@ section[id],.item{scroll-margin-top:88px}
   var fromHash = idxOf(location.hash.replace("#", ""));
   if (fromHash > -1) state.idx = fromHash;
   renderAll();
-})();
+}
+
+/* ---------- 加载失败：说清楚原因和下一步 ---------- */
+function showDataError(err) {
+  var reason = err && err.message ? err.message : "请求被拦截";
+  var box = document.createElement("div");
+  box.className = "hero__warn";
+  box.innerHTML =
+    "<b>内容没有加载成功。</b>页面在运行时读取 <code>data/issues.json</code>，" +
+    "直接用 <code>file://</code> 打开或直接双击 index.html 时，浏览器会拦截这次请求（" + reason + "）。<br>" +
+    "本地预览：在仓库根目录运行 <code>node tools/serve.mjs</code>，再打开 <code>http://localhost:4173/</code>。";
+
+  var sub = document.querySelector(".hero__sub");
+  if (sub && sub.parentNode) sub.parentNode.insertBefore(box, sub.nextSibling);
+
+  // 没有数据时，这些空壳会显得像坏掉了，直接收起来
+  [".hero__mainline", ".hero__switch", ".scroll-hint"].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el) el.style.display = "none";
+  });
+  var stats = document.getElementById("heroStats");
+  if (stats) stats.style.display = "none";
+
+  var tocList = document.getElementById("tocList");
+  if (tocList) tocList.innerHTML = '<li style="padding:20px 0;color:#6E685B;font-size:12.5px">— 数据未加载 —</li>';
+  var tocCount = document.getElementById("tocCount");
+  if (tocCount) tocCount.textContent = "NO DATA";
+
+  var digest = document.getElementById("digest");
+  if (digest) {
+    var note = document.createElement("div");
+    note.className = "datawarn";
+    note.innerHTML = "正文需要 <b>data/issues.json</b>。请通过 <code>node tools/serve.mjs</code> 或线上地址访问本页。";
+    digest.parentNode.insertBefore(note, digest);
+  }
+
+  // 数据没来，页面自己的滚动/入场动效也不能把静态内容锁在 opacity:0
+  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+}
+
+fetch("data/issues.json", { cache: "no-cache" })
+  .then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  })
+  .then(boot)
+  .catch(showDataError);
 </script>
 </body>
 </html>
