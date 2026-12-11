@@ -1,0 +1,44 @@
+{
+  "site": "AI 动态周报",
+  "updated": "2026-12-06",
+  "source": "data/*.md（Front Matter + 正文）",
+  "generatedBy": "tools/build.mjs",
+  "categories": [
+    {
+      "key": "risk",
+      "label": "能力与风险"
+    },
+    {
+      "key": "cost",
+      "label": "模型与成本"
+    },
+    {
+      "key": "prod",
+      "label": "产品形态"
+    },
+    {
+      "key": "pol",
+      "label": "监管"
+    }
+  ],
+  "issues": [
+    {
+      "no": 1,
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "title": "AI 动态周报 · 2026-11-30 — 12-06",
+      "summary": "模型攻防能力被独立实测；开源权重与云平台同时成为分发战场；语音进入亚秒级；AI Act 开始能开罚单。",
+      "readMinutes": 3,
+      "items": 5,
+      "links": 9,
+      "categories": [
+        "risk",
+        "cost",
+        "prod",
+        "pol"
+      ],
+      "file": "data/2026-12-06.md"
+    }
+  ]
+}
