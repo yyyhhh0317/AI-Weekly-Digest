@@ -1,6 +1,6 @@
 {
   "site": "AI 动态周报",
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "source": "data/*.md（Front Matter + 正文）",
   "generatedBy": "tools/build.mjs",
   "categories": [
@@ -39,6 +39,24 @@
         "pol"
       ],
       "file": "data/2026-12-06.md"
+    },
+    {
+      "no": 2,
+      "week": "2026-W50",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "title": "AI 动态周报 · 2026-12-07 — 12-13",
+      "summary": "GPT-6.3 同价升级；开源模型攻防追平闭源；agent 有了工牌；治理同日收紧。",
+      "readMinutes": 4,
+      "items": 5,
+      "links": 10,
+      "categories": [
+        "cost",
+        "risk",
+        "prod",
+        "pol"
+      ],
+      "file": "data/2026-12-13.md"
     }
   ]
 }
