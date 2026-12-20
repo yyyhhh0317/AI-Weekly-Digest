@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI 动态周报</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121110'/%3E%3Crect x='6' y='7' width='4' height='18' fill='%23F3EFE6'/%3E%3Crect x='13' y='7' width='4' height='18' fill='%23F3EFE6'/%3E%3Crect x='20' y='7' width='6' height='4' fill='%23E86A45'/%3E%3C/svg%3E" />
-<meta name="description" content="AI 动态周报：每周 5 条，只保留会改变决策的事。每条包含发生了什么、为什么值得关注、一手链接。按周归档，可查看历史各期。" />
+<meta name="description" content="AI 动态周报：每周 5 条，只留影响决策的事，附一手链接，按周归档" />
 <meta property="og:title" content="AI 动态周报" />
-<meta property="og:description" content="每周 5 条，只保留会改变决策的事。按周归档，可查看历史各期。" />
+<meta property="og:description" content="每周 5 条，只留影响决策的 AI 动态" />
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -505,7 +505,7 @@ section[id],.item{scroll-margin-top:88px}
 .arc__wk{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2)}
 .arc__range{font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-4)}
 .arc__main{font-size:14.4px;line-height:1.66;color:var(--ink-2);min-width:0;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .arc__n{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap;justify-self:end}
 .arc__cta{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--accent);justify-self:end;opacity:.55;transition:opacity .3s}
 .arc__btn:hover .arc__cta{opacity:1}
@@ -636,7 +636,7 @@ section[id],.item{scroll-margin-top:88px}
   .arc__btn{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
   .arc__no{grid-column:1;grid-row:1}
   .arc__cta{grid-column:2;grid-row:1;justify-self:end}
-  .arc__main{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:3}
+  .arc__main{grid-column:1 / -1;grid-row:2;-webkit-line-clamp:3;line-clamp:3}
   .arc__wk{grid-column:1;grid-row:3}
   .arc__range{grid-column:2;grid-row:3;justify-self:end}
   .arc__n{display:none}
@@ -697,7 +697,7 @@ section[id],.item{scroll-margin-top:88px}
 
         <h1 class="hero__title">AI 动态<br />周报</h1>
 
-        <p class="hero__sub">一周 <span id="heroCount">5</span> 条，<em>只留下会改变决策的事</em>。每条告诉你：发生了什么、为什么值得关注、去哪里核对。</p>
+        <p class="hero__sub">一周 <span id="heroCount">5</span> 条<em>关键动态</em>：发生了什么、为什么值得看、原文在哪</p>
 
         <div class="hero__mainline">
           <b id="heroLabel">本周主线</b>
@@ -741,8 +741,8 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">02 / This issue</div>
     <div class="section__head">
-      <h2 class="reveal d1" id="digestTitle">本期 5 条。</h2>
-      <p class="note reveal d2">覆盖四类配额：能力与风险、模型与成本、产品形态、监管。避免五条全是「又发了一个模型」。</p>
+      <h2 class="reveal d1" id="digestTitle">本期 5 条</h2>
+      <p class="note reveal d2">能力与风险、模型与成本、产品形态、监管，四类各至少一条</p>
     </div>
 
     <div id="issueBar"></div>
@@ -764,8 +764,8 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">03 / Delivery</div>
     <div class="section__head">
-      <h2 class="reveal d1" id="resTitle">第 01 期，交付了什么。</h2>
-      <p class="note reveal d2">一期周报的产出可以被数清楚：几条、多少链接、覆盖几类、读多久。</p>
+      <h2 class="reveal d1" id="resTitle">第 01 期，交付清单</h2>
+      <p class="note reveal d2">几条、多少链接、覆盖几类、要读多久</p>
     </div>
 
     <div class="res__stats" id="resStats"></div>
@@ -781,13 +781,13 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">04 / Archive</div>
     <div class="section__head">
-      <h2 class="reveal d1">按周归档，<br />一期不落。</h2>
-      <p class="note reveal d2">每期对应一个覆盖周期、一个数据对象。点任意一行，回到当期的五条内容。</p>
+      <h2 class="reveal d1">按周归档，<br />往期可查看</h2>
+      <p class="note reveal d2">每期覆盖一周，点任意一行切换</p>
     </div>
 
     <div class="arc-sum reveal" id="arcSum"></div>
     <div id="archiveList"></div>
-    <p class="arc-note reveal">每期覆盖一个自然周，日期取该周最后一天；历史各期保持发布时的原样，勘误在最新一期标注。</p>
+    <p class="arc-note reveal">历史期不改原文，勘误放到最新一期</p>
   </div>
 </section>
 
@@ -796,8 +796,8 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">05 / Selection criteria</div>
     <div class="section__head">
-      <h2 class="reveal d1">什么样的消息，<br />才配占一个位置。</h2>
-      <p class="note reveal d2">六条标准，每期照此执行。它们既是筛选器，也是这份周报可以被检验的地方。</p>
+      <h2 class="reveal d1">每期的内容筛选标准</h2>
+      <p class="note reveal d2">六条标准</p>
     </div>
 
     <div class="method__grid">
@@ -805,42 +805,42 @@ section[id],.item{scroll-margin-top:88px}
         <span class="n">01</span>
         <div>
           <h3>时间窗按一手发布日计</h3>
-          <p>以官方博客、机构公告的原始日期为准，<b>转载日期不计入</b>。这让每一条都能被准确定位到它真正发生的时刻。</p>
+          <p>只认官方博客、机构公告的原始日期，<b>转载不计</b></p>
         </div>
       </div>
       <div class="meth reveal d1">
         <span class="n">02</span>
         <div>
-          <h3>一手源优先，媒体只做交叉核对</h3>
-          <p>每条至少附一个可点开的原始链接（厂商博客、监管公告、独立评测）。媒体稿仅在核对数字口径时使用，<b>不作为条目的唯一依据</b>。</p>
+          <h3>一手源优先，媒体只做核对</h3>
+          <p>每条至少有一个原始链接，媒体稿<b>只用于核对信息</b></p>
         </div>
       </div>
       <div class="meth reveal d2">
         <span class="n">03</span>
         <div>
-          <h3>看「变化」而不是「热度」</h3>
-          <p>判断是否改变了三件事之一：可测的能力边界、成本与可得性（价格/权重/区域）、或合规义务（生效日/罚则）。纯 PR、无数字的「最强」「颠覆」直接排除。</p>
+          <h3>看变化，不看热度</h3>
+          <p>只看是否改变能力边界、成本与可得性、合规义务。纯 PR 和无数字的「最强」「颠覆」直接排除</p>
         </div>
       </div>
       <div class="meth reveal d3">
         <span class="n">04</span>
         <div>
           <h3>标注口径与不确定性</h3>
-          <p>厂商自报数据一律写明条件（如 MiniMax 的 3 倍吞吐援引 SemiAnalysis、限定 100 TPS；AISI 结果标注护栏关闭、断网、配置错误）。有争议处保留分歧，不做单向结论。</p>
+          <p>厂商自报数据写清条件，有争议就保留分歧，不替谁下结论</p>
         </div>
       </div>
       <div class="meth reveal d4">
         <span class="n">05</span>
         <div>
           <h3>多样性配额</h3>
-          <p>能力与风险、模型与成本、产品形态、监管四类各至少一条，避免五条全是「又发了一个模型」。</p>
+          <p>四类各至少一条，不会全是「又发了一个模型」</p>
         </div>
       </div>
       <div class="meth reveal d5">
         <span class="n">06</span>
         <div>
-          <h3>按影响半径排序</h3>
-          <p>优先选会改变开发者日常决策的事件（选型、单价、部署地、合规动作），其次才是发布会的声量。</p>
+          <h3>按影响范围</h3>
+          <p>先看影响选型、单价、部署地、合规动作的消息，发布会声量往后排</p>
         </div>
       </div>
     </div>
@@ -852,35 +852,35 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">06 / How it's made</div>
     <div class="section__head">
-      <h2 class="reveal d1">每一期，<br />都是同一套流程。</h2>
-      <p class="note reveal d2">从采集到成稿共五步，顺序固定。固定的流程，才能保证在不同的一周里，给出同样可靠的东西。</p>
+      <h2 class="reveal d1">每期五步</h2>
+      <p class="note reveal d2">从收集到成稿</p>
     </div>
 
     <div class="pipe">
       <div class="pipe__step reveal">
         <span class="n">STEP 01</span>
         <h4>采集</h4>
-        <p>官方博客、监管公告、独立评测机构。</p>
+        <p>官方博客、监管公告、独立评测</p>
       </div>
       <div class="pipe__step reveal d1">
         <span class="n">STEP 02</span>
         <h4>核验</h4>
-        <p>转载日期不计，只认原始发布日。</p>
+        <p>转载不算，只认原始发布日</p>
       </div>
       <div class="pipe__step reveal d2">
         <span class="n">STEP 03</span>
         <h4>标注</h4>
-        <p>自报数据写条件，争议保留分歧。</p>
+        <p>自报数据写清条件</p>
       </div>
       <div class="pipe__step reveal d3">
         <span class="n">STEP 04</span>
         <h4>排序</h4>
-        <p>按影响半径排，不按发布会声量。</p>
+        <p>按影响范围排</p>
       </div>
       <div class="pipe__step reveal d4">
         <span class="n">STEP 05</span>
         <h4>输出</h4>
-        <p>5 条三段式，附链接，3 分钟读完。</p>
+        <p>5 条三段式，附链接</p>
       </div>
     </div>
 
@@ -890,7 +890,7 @@ section[id],.item{scroll-margin-top:88px}
           <path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 14l3 3-3 3" /><path d="M20 17h-6"/>
         </svg>
         <h3>固定的三段式</h3>
-        <p>每条只有三块：<b>发生了什么</b>（事实与数字）、<b>为什么值得关注</b>（对决策的含义）、<b>一手链接</b>（可点开核对）。结构不变，读起来就没有适应成本。</p>
+        <p>每条三部分：<b>发生了什么</b>、<b>为什么值得关注</b>、<b>一手链接</b></p>
         <div class="micro">What / Why / Source</div>
       </article>
 
@@ -899,8 +899,8 @@ section[id],.item{scroll-margin-top:88px}
           <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.9"/>
           <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.1"/>
         </svg>
-        <h3>一手源强制</h3>
-        <p>每条至少附一个可打开的原始链接。媒体稿只在核对数字口径时使用，<b>不作为条目成立的理由</b>。</p>
+        <h3>每条都带一手源</h3>
+        <p>每条至少一个原始链接，媒体稿<b>只用于核对信息</b></p>
         <div class="micro">Every item has a primary source</div>
       </article>
 
@@ -908,8 +908,8 @@ section[id],.item{scroll-margin-top:88px}
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
         </svg>
-        <h3>按周可回溯</h3>
-        <p>每期独立成档，五条内容保持原样。新增一周只多一份数据，历史各期的判断不会被后来的结论改写。</p>
+        <h3>按周存档，能往回翻</h3>
+        <p>每期单独存档，5 条保持原样</p>
         <div class="micro">One week, one record</div>
       </article>
     </div>
@@ -921,8 +921,8 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">07 / Who it's for</div>
     <div class="section__head">
-      <h2 class="reveal d1">谁在用它，<br />用它做什么。</h2>
-      <p class="note reveal d2">同一份 5 条，在不同角色手里会变成不同的东西：一个选型依据、一份合规清单、一场周会的议程。</p>
+      <h2 class="reveal d1">面向的人群<br />可以做什么</h2>
+      <p class="note reveal d2">同样 5 条，能当选型依据、合规清单或周会议程</p>
     </div>
 
     <div class="uc-grid">
@@ -934,7 +934,7 @@ section[id],.item{scroll-margin-top:88px}
           <span class="uc__n">01 / ENGINEER</span>
         </div>
         <h3>开发者做技术选型</h3>
-        <p>一周内哪家降价、哪个权重真正放出、跑在什么芯片上、吞吐是在什么条件下测出来的。选型维度从「谁最强」变成「跑在哪、按什么价、受什么治理」。</p>
+        <p>看谁降价、谁放权重、跑什么芯片、在什么条件下测。选型少问「谁最强」，多看跑在哪、什么价、受什么治理</p>
         <div class="uc__tags"><span>选型</span><span>成本</span><span>自部署</span></div>
       </article>
 
@@ -946,7 +946,7 @@ section[id],.item{scroll-margin-top:88px}
           <span class="uc__n">02 / COMPLIANCE</span>
         </div>
         <h3>出海团队评估合规</h3>
-        <p>禁令的生效日、罚则的档位、域外效力的边界。按「提供者」身份判断自己落在哪一档，以及水印与标识义务在工程上到底该怎么落。</p>
+        <p>看禁令生效日、罚则档位、域外效力。先按「提供者」身份分档，再落水印和标识义务</p>
         <div class="uc__tags"><span>AI Act</span><span>罚则</span><span>标识义务</span></div>
       </article>
 
@@ -958,7 +958,7 @@ section[id],.item{scroll-margin-top:88px}
           <span class="uc__n">03 / TEAM</span>
         </div>
         <h3>团队周会与内部分享</h3>
-        <p>5 条 + 3 分钟，直接当作议程。每条自带一手链接，讨论到某一条时可以当场打开原文，不必再靠记忆复述。</p>
+        <p>5 条加 3 分钟，直接当周会议程。每条带一手链接，聊到哪条当场看原文</p>
         <div class="uc__tags"><span>周会</span><span>技术分享</span></div>
       </article>
 
@@ -970,7 +970,7 @@ section[id],.item{scroll-margin-top:88px}
           <span class="uc__n">04 / RESEARCH</span>
         </div>
         <h3>研究与投资看趋势</h3>
-        <p>关注的是能力边界与成本曲线的位移，而不是单点跑分。跨期连着读，能看出哪些变化是单周噪音、哪些在连续几周里累积成方向。</p>
+        <p>少盯单点跑分，多看能力边界和成本曲线的变化。连着读几期，才分得清噪音和趋势</p>
         <div class="uc__tags"><span>趋势</span><span>成本曲线</span><span>跨期对比</span></div>
       </article>
     </div>
@@ -982,16 +982,16 @@ section[id],.item{scroll-margin-top:88px}
   <div class="wrap">
     <div class="eyebrow mono reveal">08 / Background</div>
     <div class="section__head">
-      <h2 class="reveal d1">信息不缺，<br />判断才稀缺。</h2>
-      <p class="note reveal d2">每天都有新模型、新榜单、新发布会。真正的问题只有一个：这些变化里，哪些会改变你下周的技术决策？</p>
+      <h2 class="reveal d1">消息天天有，<br />能用的较少</h2>
+      <p class="note reveal d2">新模型、新榜单、新发布会天天有。哪些会动到下周的技术决策？</p>
     </div>
 
     <div class="bg-grid">
       <div class="reveal d1">
-        <p class="bg-lead">AI 领域的信息产出，早已超过一个人能读的带宽。而<mark>热度与变化并不成正比</mark>：声量最大的那件事，可能什么也没改变。</p>
+        <p class="bg-lead">AI 圈每天出现的东西，一个人读不完。<mark>热度高不等于变化大</mark>，最火的那条可能什么也没改变</p>
         <div class="bg-copy">
-          <p>大多数周报在做「汇总」——把一周的新闻排在一起，交给读者自己筛。这份周报做的是「判断」：先用一套固定的标准把噪音剔掉，再把剩下的 5 条，用统一的结构讲清楚。</p>
-          <p>所以它很短，也所以它按周留档。短到可以在一次通勤里读完；留档，是为了三个月后回头看，能判断当时那条结论到底站不站得住。</p>
+          <p>多数周报只做汇总，把新闻列出来让读者自己筛选。这份多做一步判断：按固定标准剔掉噪音，把留下的 5 条讲清楚</p>
+          <p>所以它很短，按周存档。一趟通勤能读完</p>
         </div>
       </div>
 
@@ -999,22 +999,22 @@ section[id],.item{scroll-margin-top:88px}
         <li>
           <span class="pn">01</span>
           <div>
-            <h3>噪音与信号同速增长</h3>
-            <p>发布会声量、榜单截图、二次转载同时涌入。热搜上很热闹的事，未必改变了任何东西。</p>
+            <h3>噪音和信号一起涨</h3>
+            <p>发布会声量、榜单截图、二次转载一起涌来。热搜很热闹，未必真改变了什么</p>
           </div>
         </li>
         <li>
           <span class="pn">02</span>
           <div>
             <h3>一手信息在转述中变形</h3>
-            <p>数字被四舍五入，限定条件被省略，「最强」「颠覆」成了默认措辞，读者无从核对。</p>
+            <p>数字四舍五入，条件省掉，「最强」「颠覆」满天飞，想核对找不到原文</p>
           </div>
         </li>
         <li>
           <span class="pn">03</span>
           <div>
             <h3>缺少可比较的口径</h3>
-            <p>厂商自报数据、第三方实测、媒体估算混在一处，没人告诉你哪一条能当依据。</p>
+            <p>厂商自报、第三方实测、媒体估算混在一起，分不清哪条能当依据</p>
           </div>
         </li>
       </ul>
@@ -1022,7 +1022,7 @@ section[id],.item{scroll-margin-top:88px}
 
     <div class="statement reveal d2">
       <span class="k">The only job</span>
-      <p>把一周的信息，压缩成 5 个可以拿来用的判断 —— 这是这份周报唯一要做的事。</p>
+      <p>把一周信息压成 5 个能用的判断。只做这一件事</p>
     </div>
   </div>
 </section>
@@ -1120,10 +1120,10 @@ function boot(DATA) {
     $("heroMainline").innerHTML = it.headline || "";
 
     $("heroStats").innerHTML =
-      '<div><span class="v" data-count="' + n + '">' + n + '</span><small>条精选</small></div>' +
+      '<div><span class="v" data-count="' + n + '">' + n + '</span><small>条动态</small></div>' +
       '<div><span class="v" data-count="' + readMin(it) + '" data-prefix="≈">' + readMin(it) + '</span><small>分钟读完</small></div>' +
       '<div><span class="v" data-count="' + linkCount(it) + '">' + linkCount(it) + '</span><small>个一手链接</small></div>' +
-      '<div><span class="v" data-count="' + CRIT + '">' + CRIT + '</span><small>条筛选标准</small></div>';
+      '<div><span class="v" data-count="' + CRIT + '">' + CRIT + '</span><small>条标准</small></div>';
 
     $("tocLabel").textContent = isLatest() ? "本期速览" : "第 " + pad2(it.no) + " 期速览";
     $("tocCount").textContent = pad2(n) + " ITEMS";
@@ -1176,7 +1176,7 @@ function boot(DATA) {
 
   function renderItems(it) {
     var n = (it.items || []).length;
-    $("digestTitle").textContent = isLatest() ? "本期 " + n + " 条。" : "第 " + pad2(it.no) + " 期 · " + n + " 条。";
+    $("digestTitle").textContent = isLatest() ? "本期 " + n + " 条" : "第 " + pad2(it.no) + " 期 · " + n + " 条";
     var html = (it.items || []).map(function (x, i) {
       var links = (x.links || []).map(function (l) {
         return '<a class="link" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ARROW + '</a>';
@@ -1205,7 +1205,7 @@ function boot(DATA) {
     if (!extras.length) { $("also").innerHTML = ""; $("also").hidden = true; return; }
     $("also").hidden = false;
     $("also").innerHTML = '<div class="also fade" style="animation-delay:160ms">' +
-      '<div class="also__head mono">顺带一提 · 未单列，但同期一手信息</div>' +
+      '<div class="also__head mono">顺带一提 · 没单列，同样是一手信息</div>' +
       '<div class="also__grid">' + extras.map(function (x) {
         var links = (x.links || []).map(function (l) {
           return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
@@ -1216,16 +1216,16 @@ function boot(DATA) {
 
   function renderResults(it) {
     var w = isoWeek(it.end);
-    $("resTitle").textContent = "第 " + pad2(it.no) + " 期，交付了什么。";
+    $("resTitle").textContent = "第 " + pad2(it.no) + " 期，交付清单";
     $("resStats").innerHTML =
       '<div class="res__stat reveal"><div class="v"><span data-count="' + (it.items || []).length + '">' + (it.items || []).length + '</span><i>条</i></div>' +
-        '<div class="k">精选条目</div><div class="d">' + catKeys(it).length + ' 类配额覆盖</div></div>' +
+        '<div class="k">条目</div><div class="d">覆盖 ' + catKeys(it).length + ' 类</div></div>' +
       '<div class="res__stat reveal d1"><div class="v"><span data-count="' + linkCount(it) + '">' + linkCount(it) + '</span><i>个</i></div>' +
-        '<div class="k">一手链接</div><div class="d">媒体稿仅作交叉核对</div></div>' +
+        '<div class="k">一手链接</div><div class="d">媒体稿只对数字</div></div>' +
       '<div class="res__stat reveal d2"><div class="v"><span data-count="' + readMin(it) + '">' + readMin(it) + '</span><i>min</i></div>' +
-        '<div class="k">平均阅读时长</div><div class="d">通勤 / 一杯咖啡</div></div>' +
+        '<div class="k">阅读时长</div><div class="d">通勤路上读完</div></div>' +
       '<div class="res__stat reveal d3"><div class="v"><span data-count="' + CRIT + '">' + CRIT + '</span><i>条</i></div>' +
-        '<div class="k">可复用筛选标准</div><div class="d">每期照此执行</div></div>';
+        '<div class="k">筛选标准</div><div class="d">每期都按这套</div></div>';
 
     $("resQuote").innerHTML =
       '<span class="qm">' + (isLatest() ? "本期结论" : "当期结论") + '</span>' +
@@ -1234,7 +1234,7 @@ function boot(DATA) {
     $("resCover").innerHTML =
       '<div><div class="ck">时间窗</div><div class="cv">' + full(it.start) + ' — ' + full(it.end) + '，按一手发布日计</div></div>' +
       '<div><div class="ck">覆盖类别</div><div class="cv">' + catKeys(it).map(catLabel).map(esc).join(' · ') + '</div></div>' +
-      '<div><div class="ck">期次</div><div class="cv">No.' + pad2(it.no) + ' · ' + w.year + ' W' + pad2(w.week) + '（共 ' + pad2(issues.length) + ' 期归档）</div></div>';
+      '<div><div class="ck">期次</div><div class="cv">No.' + pad2(it.no) + ' · ' + w.year + ' W' + pad2(w.week) + '（共 ' + pad2(issues.length) + ' 期）</div></div>';
   }
 
   function renderArchive() {
@@ -1280,7 +1280,7 @@ function boot(DATA) {
       '<div><span>覆盖周期</span><b>' + full(it.start) + ' — ' + full(it.end) + '</b></div>' +
       '<div><span>归档</span><b>共 ' + pad2(issues.length) + ' 期</b></div>';
     $("footBottom").innerHTML =
-      '<span>只保留「发生了什么 + 为什么值得关注 + 一手链接」</span>' +
+      '<span>只写发生了什么、为什么值得关注、一手链接</span>' +
       '<span>UPDATED ' + full(issues[latestIdx()].end) + '</span>';
   }
 
@@ -1473,7 +1473,7 @@ function boot(DATA) {
   /* ---------- 启动 ---------- */
   if (!issues.length) {
     document.querySelector(".hero__inner > div").insertAdjacentHTML("afterbegin",
-      '<div class="datawarn">未能读取 <b>data/issues.js</b>。请确认该文件与 index.html 同目录发布，且内容未被破坏。</div>');
+      '<div class="datawarn">没读到 <b>data/issues.json</b>，确认它和 index.html 一起发布、文件完整</div>');
     return;
   }
 
@@ -1489,9 +1489,9 @@ function showDataError(err) {
   var box = document.createElement("div");
   box.className = "hero__warn";
   box.innerHTML =
-    "<b>内容没有加载成功。</b>页面在运行时读取 <code>data/issues.json</code>，" +
-    "直接用 <code>file://</code> 打开或直接双击 index.html 时，浏览器会拦截这次请求（" + reason + "）。<br>" +
-    "本地预览：在仓库根目录运行 <code>node tools/serve.mjs</code>，再打开 <code>http://localhost:4173/</code>。";
+    "<b>内容没加载出来</b>。页面要读 <code>data/issues.json</code>，" +
+    "直接双击或用 <code>file://</code> 打开时，浏览器会拦截（" + reason + "）<br>" +
+    "本地看：仓库根目录跑 <code>node tools/serve.mjs</code>，打开 <code>http://localhost:4173/</code>";
 
   var sub = document.querySelector(".hero__sub");
   if (sub && sub.parentNode) sub.parentNode.insertBefore(box, sub.nextSibling);
@@ -1505,7 +1505,7 @@ function showDataError(err) {
   if (stats) stats.style.display = "none";
 
   var tocList = document.getElementById("tocList");
-  if (tocList) tocList.innerHTML = '<li style="padding:20px 0;color:#6E685B;font-size:12.5px">— 数据未加载 —</li>';
+  if (tocList) tocList.innerHTML = '<li style="padding:20px 0;color:#6E685B;font-size:12.5px">数据未加载</li>';
   var tocCount = document.getElementById("tocCount");
   if (tocCount) tocCount.textContent = "NO DATA";
 
@@ -1513,7 +1513,7 @@ function showDataError(err) {
   if (digest) {
     var note = document.createElement("div");
     note.className = "datawarn";
-    note.innerHTML = "正文需要 <b>data/issues.json</b>。请通过 <code>node tools/serve.mjs</code> 或线上地址访问本页。";
+    note.innerHTML = "正文要读 <b>data/issues.json</b>，用 <code>node tools/serve.mjs</code> 或线上地址访问";
     digest.parentNode.insertBefore(note, digest);
   }
 
